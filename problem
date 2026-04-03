@@ -1,0 +1,50 @@
+Цель работы: получение навыков работы с модулями Requests и Beautiful Soup в
+Python.
+Теоретическая часть: для начала необходимо скачать необходимые компоненты,
+для работы нам понадобится библиотека Requests, для получения HTML
+страницы, и Beautiful Soup, для обработки и получения нужного элемента в
+странице.
+Requests –библиотека для получения, данных из интернета. Позволяет создавать
+запросы к сайтам и получать ответы с запрошенными данными.
+Beautiful Soup —библиотека для синтаксического разбора файлов HTML/XML.
+Она содержит набор функций и методов, которые позволяют легко найти и
+получить нужный элемент веб-страницы или его содержимое. Для работы с
+библиотекой вы должны знать основы html и css.
+pip install requests
+pip install bs4
+Пример:
+Получаем описание библиотеки bs4 с официального сайта pypi.org.
+from bs4 import BeautifulSoup # импортируем библиотеку BeautifulSoup
+import requests # импортируем библиотеку requests
+def parse():
+url = 'https://pypi.org/project/bs4/' # передаем необходимы URL адрес
+page = requests.get(url) # отправляем запрос методом Get на данный адрес и получаем
+ответ в переменную
+print(page.status_code) # смотрим ответ
+soup = BeautifulSoup(page.text, "html.parser") # передаем страницу в bs4
+block = soup.findAll('div', class_='project-description') # находим контейнер с нужным
+классом
+description = ''
+for data in block: # проходим циклом по содержимому контейнера
+if data.find('p'): # находим тег <p>
+description = data.text # записываем в переменную содержание тега
+print(description)
+import Parser
+if __name__ == '__main__':
+Parser.parse()
+Полезные ссылки
+https://pypi.org/
+https://habr.com/ru/post/544828/
+https://python-scripts.com/beautifulsoup-html-parsing
+Задание
+1. Получить список кафедр ОмГТУ, результат записать в файл . список кафедр находиться в коде станицы в #pagecontent > ul https://omgtu.ru/general_information/faculties/
+2. Получить список факультетов ОмГТУ, результат записать в файл.
+3. Получить список сотрудников ОмГТУ, фамилия которых начинается с первой
+буквы вашей фамилии(К), результат записать в файл.
+сделай сначало только первое задание
+
+вот сайт для факультетов https://omgtu.ru/general_information/faculties/
+вот для для каждого факультета(их там 7) есть свои кафедры, вот пример для факультета ФИТиКС https://www.omgtu.ru/general_information/faculties/faculty_of_information_technology_and_computer_systems/ https://omgtu.ru/general_information/faculties/itf/structure/
+на нём есть кафедра Кафедра «Информатика и вычислительная техника» из ФИТИКиКС https://www.omgtu.ru/general_information/faculties/faculty_of_information_technology_and_computer_systems/department_of_computer_science_and_engineering/
+в нём есть состав кафедры https://www.omgtu.ru/general_information/faculties/faculty_of_information_technology_and_computer_systems/department_of_computer_science_and_engineering/employees_kafed.php
+и вот на нём ищещь фамилии сотрудников которые начинаются на К
